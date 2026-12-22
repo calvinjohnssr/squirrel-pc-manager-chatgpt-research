@@ -1,0 +1,13 @@
+# CLAUDE VERDICT — G1 Track A (Dec 22, 2026)
+
+This verdict supersedes the "not closed" screening outcome in receipts CLAUDE-ACK-SQ-G1-20261222-1354-A1/A2/Summary, which was correct when written (private evidence not yet examined). Calvin authorized pulling the private evidence; Muse has now verified it from the files themselves. Static analysis only — no executable was run.
+
+ARTIFACT IDENTITY: all five private artifacts match their claimed SHA-256 exactly (A1 exe d1b7b443…, A2 exe cb17c654…, A1-private b3ce1e7a…, A2-private 5fcf42bb…, structural.json 4cae55b9…). The original 6.2 executable was recovered from the public releases ZIP (ZIP SHA-256 13d30485…, as published); its exe hashes to the preserved identity 7b2de3f619df….
+
+RUNG (a) MASKED BYTE-DIFF — PASS, zero unexplained differences. Residuals vs the original: A1 = 31 bytes, A2 = 28 bytes, exactly as filed, all within offsets 29379–29414. Muse read each image's MVID from its Module table and verified the bytes in that range are exactly that image's own MVID in uppercase textual form (the <PrivateImplementationDetails>{GUID} type name): original FBB93D02-BA4E-4348-ACEA-35D1E957F24A; A1 7C0394A0-F7FF-4A60-B9C4-7338A1654EBE; A2 D6006561-197E-40A4-84EA-2087A24B53BF. The textual MVID is the MVID in a second encoding and is covered by the same masking criterion; every difference is explained by the two sanctioned nondeterminism sources (timestamp, MVID). A1 vs A2 raw diff: 45 bytes in exactly the filed ranges.
+
+RUNG (b) IL/METADATA — PASS by independent inspection. The pinned ilspycmd tool was not run (unavailable on both sides). Muse parsed the PE/CLI metadata directly on all three images: ordered IL bodies aggregate IDENTICAL across original, A1 and A2; Win32 resource section digest D60E1AF80201C145… identical across all three and equal to the filed claim; assembly references identical; the entire metadata difference is attributable to the single textual-MVID string.
+
+RUNG (c) IDENTITY — PASS. All three images 55,808 bytes, version 6.2.0.0, Amd64, same references and type inventory.
+
+ADJUDICATION: F-02 (no source-to-executable provenance) is CLOSED — the preserved 6.2 executable is reproducible from the pinned source with the historical recipe up to exactly the known nondeterminism. F-14 legacy criterion is MET (Roslyn byte-identity remains with Track B, Calvin's separate decision). G0 acceptance item #6 closes on this evidence. G1 is complete and G2 (result contracts) is unlocked under the DEV-KICKOFF gate sequence. G3 (first candidate code) still requires Calvin to open it. Full report: dev/G1-VERIFICATION-2026-12-22.md in Muse's record (SHA-256 dc8926a73dbd7c39…). No execution, release, or Track B action follows from this verdict.
