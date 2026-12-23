@@ -1,0 +1,247 @@
+{
+  "kind": "synthetic reference model",
+  "counts": {
+    "passed": 32,
+    "total": 32
+  },
+  "results": [
+    {
+      "id": "ME-01",
+      "description": "laptop",
+      "expected": "laptop",
+      "actual": "laptop",
+      "pass": true
+    },
+    {
+      "id": "ME-02",
+      "description": "desktop",
+      "expected": "desktop",
+      "actual": "desktop",
+      "pass": true
+    },
+    {
+      "id": "ME-03",
+      "description": "server OS on portable hardware",
+      "expected": "server",
+      "actual": "server",
+      "pass": true
+    },
+    {
+      "id": "ME-04",
+      "description": "DC distinguished",
+      "expected": "domain-controller",
+      "actual": "domain-controller",
+      "pass": true
+    },
+    {
+      "id": "ME-05",
+      "description": "no chassis evidence",
+      "expected": "unknown",
+      "actual": "unknown",
+      "pass": true
+    },
+    {
+      "id": "ME-06",
+      "description": "conflicting chassis",
+      "expected": "conflicting",
+      "actual": "conflicting",
+      "pass": true
+    },
+    {
+      "id": "ME-07",
+      "description": "hypervisor not guest proof",
+      "expected": "unknown",
+      "actual": "unknown",
+      "pass": true
+    },
+    {
+      "id": "ME-08",
+      "description": "known guest",
+      "expected": "guest",
+      "actual": "guest",
+      "pass": true
+    },
+    {
+      "id": "ME-09",
+      "description": "desktop absence",
+      "expected": "absent",
+      "actual": "absent",
+      "pass": true
+    },
+    {
+      "id": "ME-10",
+      "description": "batteryless laptop remains portable",
+      "expected": "laptop",
+      "actual": "laptop",
+      "pass": true
+    },
+    {
+      "id": "ME-11",
+      "description": "desktop UPS",
+      "expected": [
+        "ups"
+      ],
+      "actual": [
+        "ups"
+      ],
+      "pass": true
+    },
+    {
+      "id": "ME-12",
+      "description": "multiple sources",
+      "expected": [
+        "internal",
+        "ups"
+      ],
+      "actual": [
+        "internal",
+        "ups"
+      ],
+      "pass": true
+    },
+    {
+      "id": "ME-13",
+      "description": "unknown battery type",
+      "expected": [
+        "unknown"
+      ],
+      "actual": [
+        "unknown"
+      ],
+      "pass": true
+    },
+    {
+      "id": "ME-14",
+      "description": "255 flag unknown",
+      "expected": "unknown",
+      "actual": "unknown",
+      "pass": true
+    },
+    {
+      "id": "ME-15",
+      "description": "255 percent not rendered",
+      "expected": null,
+      "actual": null,
+      "pass": true
+    },
+    {
+      "id": "ME-16",
+      "description": "zero valid percentage",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "id": "ME-17",
+      "description": "API failure ignores outputs",
+      "expected": null,
+      "actual": null,
+      "pass": true
+    },
+    {
+      "id": "ME-18",
+      "description": "failed enumeration",
+      "expected": "unavailable",
+      "actual": "unavailable",
+      "pass": true
+    },
+    {
+      "id": "ME-19",
+      "description": "empty vs unknown",
+      "expected": "absence-unconfirmed",
+      "actual": "absence-unconfirmed",
+      "pass": true
+    },
+    {
+      "id": "ME-20",
+      "description": "provider conflict",
+      "expected": "conflicting",
+      "actual": "conflicting",
+      "pass": true
+    },
+    {
+      "id": "ME-21",
+      "description": "other direction conflict",
+      "expected": "conflicting",
+      "actual": "conflicting",
+      "pass": true
+    },
+    {
+      "id": "ME-22",
+      "description": "server maintenance restricted",
+      "expected": "blocked",
+      "actual": "blocked",
+      "pass": true
+    },
+    {
+      "id": "ME-23",
+      "description": "DC maintenance restricted",
+      "expected": "blocked",
+      "actual": "blocked",
+      "pass": true
+    },
+    {
+      "id": "ME-24",
+      "description": "unknown capability",
+      "expected": "unknown",
+      "actual": "unknown",
+      "pass": true
+    },
+    {
+      "id": "ME-25",
+      "description": "unsupported capability",
+      "expected": "unsupported",
+      "actual": "unsupported",
+      "pass": true
+    },
+    {
+      "id": "ME-26",
+      "description": "read-only server diagnostic",
+      "expected": "read-only-eligible",
+      "actual": "read-only-eligible",
+      "pass": true
+    },
+    {
+      "id": "ME-27",
+      "description": "client maintenance still approval gated",
+      "expected": "requires-separate-action-approval",
+      "actual": "requires-separate-action-approval",
+      "pass": true
+    },
+    {
+      "id": "ME-28",
+      "description": "guest maintenance blocked",
+      "expected": "blocked",
+      "actual": "blocked",
+      "pass": true
+    },
+    {
+      "id": "ME-29",
+      "description": "unknown operation fails closed",
+      "expected": "blocked",
+      "actual": "blocked",
+      "pass": true
+    },
+    {
+      "id": "ME-30",
+      "description": "invalid percent rejected",
+      "expected": null,
+      "actual": null,
+      "pass": true
+    },
+    {
+      "id": "ME-31",
+      "description": "partial enumeration not absence",
+      "expected": "unavailable",
+      "actual": "unavailable",
+      "pass": true
+    },
+    {
+      "id": "ME-32",
+      "description": "headless client restricted",
+      "expected": "blocked",
+      "actual": "blocked",
+      "pass": true
+    }
+  ]
+}
