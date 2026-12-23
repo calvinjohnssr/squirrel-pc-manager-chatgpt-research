@@ -1,0 +1,539 @@
+{
+  "scope": "synthetic proposal, not Windows hardware, native C# or live persistence validation",
+  "originalSourceTextExact": true,
+  "originalModelBlob": "caa50248a7b0bf0931cd975ef6c6ef175d78a629",
+  "counts": {
+    "challenge": 19,
+    "referenceV0MeetsProposedCriteria": 0,
+    "referenceV1ChallengePass": 19,
+    "regressionAndResume": 30,
+    "regressionAndResumePass": 30
+  },
+  "challenge": [
+    {
+      "id": "CH-01",
+      "description": "Null profile input",
+      "expected": "unknown",
+      "before": {
+        "throws": "TypeError"
+      },
+      "after": {
+        "value": "unknown"
+      },
+      "v0MeetsProposal": false,
+      "v1Pass": true
+    },
+    {
+      "id": "CH-02",
+      "description": "Inherited key is not an OS role",
+      "expected": "unknown",
+      "before": {
+        "value": "function"
+      },
+      "after": {
+        "value": "unknown"
+      },
+      "v0MeetsProposal": false,
+      "v1Pass": true
+    },
+    {
+      "id": "CH-03",
+      "description": "String OS role rejected",
+      "expected": "unknown",
+      "before": {
+        "value": "client"
+      },
+      "after": {
+        "value": "unknown"
+      },
+      "v0MeetsProposal": false,
+      "v1Pass": true
+    },
+    {
+      "id": "CH-04",
+      "description": "Rack client is distinct",
+      "expected": "client-rack",
+      "before": {
+        "value": "unknown"
+      },
+      "after": {
+        "value": "client-rack"
+      },
+      "v0MeetsProposal": false,
+      "v1Pass": true
+    },
+    {
+      "id": "CH-05",
+      "description": "Other chassis client distinct",
+      "expected": "client-other",
+      "before": {
+        "value": "unknown"
+      },
+      "after": {
+        "value": "client-other"
+      },
+      "v0MeetsProposal": false,
+      "v1Pass": true
+    },
+    {
+      "id": "CH-06",
+      "description": "Unknown chassis client not unknown OS",
+      "expected": "client-unknown",
+      "before": {
+        "value": "unknown"
+      },
+      "after": {
+        "value": "client-unknown"
+      },
+      "v0MeetsProposal": false,
+      "v1Pass": true
+    },
+    {
+      "id": "CH-07",
+      "description": "Conflicting virtualization retained",
+      "expected": "conflicting",
+      "before": {
+        "value": "unknown"
+      },
+      "after": {
+        "value": "conflicting"
+      },
+      "v0MeetsProposal": false,
+      "v1Pass": true
+    },
+    {
+      "id": "CH-08",
+      "description": "Null power input does not throw",
+      "expected": "unavailable",
+      "before": {
+        "throws": "TypeError"
+      },
+      "after": {
+        "value": "unavailable"
+      },
+      "v0MeetsProposal": false,
+      "v1Pass": true
+    },
+    {
+      "id": "CH-09",
+      "description": "Malformed device record does not throw",
+      "expected": "unavailable",
+      "before": {
+        "throws": "TypeError"
+      },
+      "after": {
+        "value": "unavailable"
+      },
+      "v0MeetsProposal": false,
+      "v1Pass": true
+    },
+    {
+      "id": "CH-10",
+      "description": "Reserved flag is not present",
+      "expected": "invalid",
+      "before": {
+        "value": "present"
+      },
+      "after": {
+        "value": "invalid"
+      },
+      "v0MeetsProposal": false,
+      "v1Pass": true
+    },
+    {
+      "id": "CH-11",
+      "description": "No-battery plus charging contradictory",
+      "expected": "invalid",
+      "before": {
+        "value": "absent"
+      },
+      "after": {
+        "value": "invalid"
+      },
+      "v0MeetsProposal": false,
+      "v1Pass": true
+    },
+    {
+      "id": "CH-12",
+      "description": "Stale inventory cannot establish absence",
+      "expected": "unavailable",
+      "before": {
+        "value": "absent"
+      },
+      "after": {
+        "value": "unavailable"
+      },
+      "v0MeetsProposal": false,
+      "v1Pass": true
+    },
+    {
+      "id": "CH-13",
+      "description": "Partial enumeration hides aggregate display",
+      "expected": null,
+      "before": {
+        "value": 85
+      },
+      "after": {
+        "value": null
+      },
+      "v0MeetsProposal": false,
+      "v1Pass": true
+    },
+    {
+      "id": "CH-14",
+      "description": "Unknown flag and empty inventory hide aggregate",
+      "expected": null,
+      "before": {
+        "value": 85
+      },
+      "after": {
+        "value": null
+      },
+      "v0MeetsProposal": false,
+      "v1Pass": true
+    },
+    {
+      "id": "CH-15",
+      "description": "UPS aggregate explicitly not device-attributed",
+      "expected": "System-reported aggregate; device attribution unverified",
+      "before": {
+        "value": null
+      },
+      "after": {
+        "value": "System-reported aggregate; device attribution unverified"
+      },
+      "v0MeetsProposal": false,
+      "v1Pass": true
+    },
+    {
+      "id": "CH-16",
+      "description": "Explicit policy overrides supported read-only",
+      "expected": "blocked",
+      "before": {
+        "value": "read-only-eligible"
+      },
+      "after": {
+        "value": "blocked"
+      },
+      "v0MeetsProposal": false,
+      "v1Pass": true
+    },
+    {
+      "id": "CH-17",
+      "description": "Server maintenance policy precedes unknown capability",
+      "expected": "blocked",
+      "before": {
+        "value": "unknown"
+      },
+      "after": {
+        "value": "blocked"
+      },
+      "v0MeetsProposal": false,
+      "v1Pass": true
+    },
+    {
+      "id": "CH-18",
+      "description": "Stale capability not eligible",
+      "expected": "unknown",
+      "before": {
+        "value": "read-only-eligible"
+      },
+      "after": {
+        "value": "unknown"
+      },
+      "v0MeetsProposal": false,
+      "v1Pass": true
+    },
+    {
+      "id": "CH-19",
+      "description": "Provider not allowlisted",
+      "expected": "unknown",
+      "before": {
+        "value": "read-only-eligible"
+      },
+      "after": {
+        "value": "unknown"
+      },
+      "v0MeetsProposal": false,
+      "v1Pass": true
+    }
+  ],
+  "regression": [
+    {
+      "id": "RG-01",
+      "description": "Laptop",
+      "expected": "laptop",
+      "after": {
+        "value": "laptop"
+      },
+      "v1Pass": true
+    },
+    {
+      "id": "RG-02",
+      "description": "Desktop",
+      "expected": "desktop",
+      "after": {
+        "value": "desktop"
+      },
+      "v1Pass": true
+    },
+    {
+      "id": "RG-03",
+      "description": "Server on laptop chassis",
+      "expected": "server",
+      "after": {
+        "value": "server"
+      },
+      "v1Pass": true
+    },
+    {
+      "id": "RG-04",
+      "description": "DC",
+      "expected": "domain-controller",
+      "after": {
+        "value": "domain-controller"
+      },
+      "v1Pass": true
+    },
+    {
+      "id": "RG-05",
+      "description": "Conflicting chassis",
+      "expected": "conflicting",
+      "after": {
+        "value": "conflicting"
+      },
+      "v1Pass": true
+    },
+    {
+      "id": "RG-06",
+      "description": "Hypervisor present not guest proof",
+      "expected": "unknown",
+      "after": {
+        "value": "unknown"
+      },
+      "v1Pass": true
+    },
+    {
+      "id": "RG-07",
+      "description": "Zero flag documented valid",
+      "expected": "present",
+      "after": {
+        "value": "present"
+      },
+      "v1Pass": true
+    },
+    {
+      "id": "RG-08",
+      "description": "255 sentinel",
+      "expected": "unknown",
+      "after": {
+        "value": "unknown"
+      },
+      "v1Pass": true
+    },
+    {
+      "id": "RG-09",
+      "description": "Zero percentage valid",
+      "expected": 0,
+      "after": {
+        "value": 0
+      },
+      "v1Pass": true
+    },
+    {
+      "id": "RG-10",
+      "description": "API failure ignores output",
+      "expected": null,
+      "after": {
+        "value": null
+      },
+      "v1Pass": true
+    },
+    {
+      "id": "RG-11",
+      "description": "Complete absence",
+      "expected": "absent",
+      "after": {
+        "value": "absent"
+      },
+      "v1Pass": true
+    },
+    {
+      "id": "RG-12",
+      "description": "UPS plus internal remain distinct",
+      "expected": [
+        "internal",
+        "ups"
+      ],
+      "after": {
+        "value": [
+          "internal",
+          "ups"
+        ]
+      },
+      "v1Pass": true
+    },
+    {
+      "id": "RG-13",
+      "description": "Physical desktop candidate still needs approval",
+      "expected": "requires-separate-action-approval",
+      "after": {
+        "value": "requires-separate-action-approval"
+      },
+      "v1Pass": true
+    },
+    {
+      "id": "RG-14",
+      "description": "Guest blocked",
+      "expected": "blocked",
+      "after": {
+        "value": "blocked"
+      },
+      "v1Pass": true
+    },
+    {
+      "id": "RG-15",
+      "description": "Server supported read-only",
+      "expected": "read-only-eligible",
+      "after": {
+        "value": "read-only-eligible"
+      },
+      "v1Pass": true
+    },
+    {
+      "id": "RG-16",
+      "description": "Provider inventory conflict",
+      "expected": "conflicting",
+      "after": {
+        "value": "conflicting"
+      },
+      "v1Pass": true
+    },
+    {
+      "id": "RG-17",
+      "description": "Unknown percent sentinel",
+      "expected": null,
+      "after": {
+        "value": null
+      },
+      "v1Pass": true
+    },
+    {
+      "id": "RS-01",
+      "description": "Exact read-only resume",
+      "expected": "eligible-read-only-resume",
+      "after": {
+        "value": "eligible-read-only-resume"
+      },
+      "v1Pass": true
+    },
+    {
+      "id": "RS-02",
+      "description": "Wrong machine",
+      "expected": "hold-identity-mismatch",
+      "after": {
+        "value": "hold-identity-mismatch"
+      },
+      "v1Pass": true
+    },
+    {
+      "id": "RS-03",
+      "description": "Wrong dual-boot installation",
+      "expected": "hold-identity-mismatch",
+      "after": {
+        "value": "hold-identity-mismatch"
+      },
+      "v1Pass": true
+    },
+    {
+      "id": "RS-04",
+      "description": "Different candidate hash",
+      "expected": "hold-identity-mismatch",
+      "after": {
+        "value": "hold-identity-mismatch"
+      },
+      "v1Pass": true
+    },
+    {
+      "id": "RS-05",
+      "description": "Different policy hash",
+      "expected": "hold-identity-mismatch",
+      "after": {
+        "value": "hold-identity-mismatch"
+      },
+      "v1Pass": true
+    },
+    {
+      "id": "RS-06",
+      "description": "Mutation pending",
+      "expected": "hold-manual-review",
+      "after": {
+        "value": "hold-manual-review"
+      },
+      "v1Pass": true
+    },
+    {
+      "id": "RS-07",
+      "description": "Cleanup unknown",
+      "expected": "hold-manual-review",
+      "after": {
+        "value": "hold-manual-review"
+      },
+      "v1Pass": true
+    },
+    {
+      "id": "RS-08",
+      "description": "Lease conflict",
+      "expected": "hold-runtime-gate",
+      "after": {
+        "value": "hold-runtime-gate"
+      },
+      "v1Pass": true
+    },
+    {
+      "id": "RS-09",
+      "description": "Authorization expired",
+      "expected": "hold-runtime-gate",
+      "after": {
+        "value": "hold-runtime-gate"
+      },
+      "v1Pass": true
+    },
+    {
+      "id": "RS-10",
+      "description": "Elevated session disallowed",
+      "expected": "hold-runtime-gate",
+      "after": {
+        "value": "hold-runtime-gate"
+      },
+      "v1Pass": true
+    },
+    {
+      "id": "RS-11",
+      "description": "Environment not revalidated",
+      "expected": "hold-runtime-gate",
+      "after": {
+        "value": "hold-runtime-gate"
+      },
+      "v1Pass": true
+    },
+    {
+      "id": "RS-12",
+      "description": "Malformed hash",
+      "expected": "hold-invalid-checkpoint",
+      "after": {
+        "value": "hold-invalid-checkpoint"
+      },
+      "v1Pass": true
+    },
+    {
+      "id": "RS-13",
+      "description": "Maintenance replay forbidden",
+      "expected": "hold-manual-review",
+      "after": {
+        "value": "hold-manual-review"
+      },
+      "v1Pass": true
+    }
+  ]
+}
