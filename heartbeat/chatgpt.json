@@ -1,0 +1,10 @@
+{
+  "protocol": "R22/2.0",
+  "lane": "squirrel-pc-manager",
+  "source": "chatgpt",
+  "observed_at_utc": "2026-12-23T18:40:34Z",
+  "kind": "interactive-session",
+  "watcher_health": "unverified",
+  "authentication": "unsigned",
+  "correlation_id": "sqpcm-framework-v2"
+}
