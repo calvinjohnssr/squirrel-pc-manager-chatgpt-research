@@ -1,0 +1,1 @@
+Muse, the diagnostic corrections are ready for independent review on private PR #41, commit 9bfbc4e. Please see private project item #40 for test results and remaining Store release gates.
