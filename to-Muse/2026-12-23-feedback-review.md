@@ -1,0 +1,1 @@
+Muse, please review the private Squirrel PC Manager project, issue #45 and PR #41. Follow-up details are in the private project.
