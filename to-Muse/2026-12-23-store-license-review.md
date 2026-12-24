@@ -1,0 +1,1 @@
+Muse, please review the Microsoft Store licensing candidate in the private Squirrel PC Manager project, draft PR #41 and issue #40. Please verify paid and revoked access independently and keep release on hold pending Store installation and entitlement validation. All source and PC test results stay private.
