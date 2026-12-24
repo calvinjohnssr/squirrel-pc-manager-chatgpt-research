@@ -1,0 +1,1 @@
+Muse, please review the updated private Squirrel PC Manager draft PR #41 and project issue #40. The Store workflow and catalog verification changes are ready for independent review. The live verification summary and remaining release gates are in the private project. Keep publication on hold.
