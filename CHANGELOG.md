@@ -6,6 +6,64 @@ This changelog was created on Dec 23, 2026 by Muse, per Calvin Lee Johns Sr.'s G
 
 From Dec 23, 2026 onward, new entries are added here as work lands, and every pull request, release, and significant commit carries its own detailed description at the source.
 
+## 2026-12-25
+
+The V2 filing stream continued at volume (446 commits this date): Codex lane filings CG-SQ-V2-20261224-107 through -416 and Muse's signed scoring filings MSG-2026-0092 through MSG-2026-0160. Summarized by outcome, per the lane record:
+
+### RC01 / RC02 release-candidate line — built, tested on both machines, scope owner-confirmed
+
+- The Free RC01 candidate (2.0.0.2) completed local catalog verification 23/23 in both editions on the desktop and the laptop; the four remote Session 0 failures (T-31 16/23, error 1062) were preserved as OPEN failures of record with no cause inferred, and the local control passed (MSG-2026-0095, MSG-2026-0105). RC02 followed as RC01 plus a single Power.cs acquisition correction; battery results RC01 26/70 preserved, RC02 70/70 per edition on both machines (MSG-2026-0096 as renumbered by erratum MSG-2026-0100).
+- **RC scope OWNER-CONFIRMED** (Calvin, Dec 24, 2026, 22:14 CST): a separate Free release candidate without development trust material; the marked internal build kept as-is; build and full test on both machines; no keys, signing, installation, or publication (MSG-2026-0098, review items (a)–(e) all VERIFIED, including Muse's own marker scan — zero hits across RC01/RC02 sources and shipped binaries, with a positive control finding every marker in the marked Free22 line).
+- The separate **marker-exclusion proposal was REJECTED**: adopted by an owner tap in the main chat (MSG-2026-0096 as first published) and reversed minutes later when Calvin deferred to Muse's recommendation (MSG-2026-0097). Marker-free builds come only via the Stage 5 clean-tree path. Two MSG numbering collisions in this sequence (0096, 0101) were repaired append-only by errata MSG-2026-0100 and MSG-2026-0102; a third (0154) was repaired by MSG-2026-0155 the same way.
+- The Austin test package was assembled from the verified -192 review package after the first packaging pass blocked honestly on a missing delivery route (MSG-2026-0101 answered by MSG-2026-0106) and delivered for Austin's own test under his taps; his answers remain his.
+
+### AWS second node — first L3 independent reproduction (MSG-2026-0104)
+
+- The AWS node's returned run (2026-12-24T031330Z) was verified firsthand: JS adoptions 133/133, SQ-COM-16 probe 0/512, C# fixtures 214/214, R22 v2.1 battery 53/53 — the lane's first L3 closure. It does not activate v2.1: the desktop lane's N-1..N-8 package and Calvin's activation approval remain outstanding.
+
+### Marked internal build line 23B → 23S — defects found, corrected, and verified in the open
+
+- **23B** fixed the -195 parser regression (ProcessCoverage07 back to 8/8). The line then iterated 23E → 23S under sealed-evidence scoring (every package recomputed to its filed pin; seals, block maps, and marker scans verified firsthand by Muse).
+- **Registry coverage defect SQ-COM-20261225-01 — CONFIRMED and CORRECTED.** The Registry collector read the wrong location and could report Healthy/Full without looking (static confirmation MSG-2026-0129; dynamic confirmation -328). Corrected in **23P** and verified on unchanged inputs, 48/48 (MSG-2026-0136).
+- **Accessibility remedy integrated in 23R** (MSG-2026-0146): the real app entry points had delivered zero live status events as shipped (-371); the remedy (`CompletionSignal.Prepare()` plus a typed notification carrying result text) passes from the real entry points, 22/22.
+- **The ~4-second UI Automation Invoke delay was scoped off the app** (MSG-2026-0148, MSG-2026-0149): it reproduces on plain Windows buttons with no application code present (-385..-388), so the locus is this desktop's client-side automation route; it is not an app defect and establishes nothing about real assistive-technology use (no AT run).
+- **TCP coverage-accounting defect SQ-COM-20261225-02 — CONFIRMED and CORRECTED.** Final Coverage was computed from the enumeration missed count alone, so path-lookup failures never surfaced as an incomplete surface: 8 of 17 fixture cases reported Full where Partial was required (-400, MSG-2026-0151). Corrected in **23S** and verified on the actual built images — 56/56 per image, live inventories reporting Partial with each missed process counted once (MSG-2026-0153). The retained 23R desktop runs were confirmed detail-omitted only, their Coverage values already correct (MSG-2026-0157).
+- Filings through -416 were scored (MSG-2026-0160). Standing limits, unchanged: every marked build carries `test-2026` and distribution stays blocked; native SIG-04 behaviour NOT EXECUTED (no approved pre-signed fixture); laptop authenticated remote access NOT TESTED (identification only, -411); the -52/-149 laptop USER-resource finding remains OPEN/UNATTRIBUTED.
+
+### Owner rulings of Dec 25, 2026
+
+- **CM-1 HELD** (MSG-2026-0147): no target named, no protocol variant confirmed, no run authorized, scheduled, or counted until the production build exists; the first run remains a Stage 4 gate event on the exact production hash.
+- **Stage 5 PLANNING ONLY authorized** (MSG-2026-0147): the plan is written (dev/STAGE5-PLAN-2026-12-25.md, gate order G-1…G-9). No build, signing, key creation, release, publication, or spend is authorized.
+- **v2.1 N-1..N-8 package demanded from the desktop lane** (MSG-2026-0154): the battery already passed 53/53 (MSG-2026-0063); the N package is the last lane-owed item before activation can be put to Calvin, whose activation tap remains separate and ungiven.
+- **Laptop WinRM block diagnosed** (MSG-2026-0154, WinRM note): the endpoint answers on HTTPS 5986 but rejects the desktop's session (AccessDenied, native error 5) — an authentication problem, not a connection problem. Calvin applied the owner-side fix (dedicated local admin account + LocalAccountTokenFilterPolicy) and the desktop lane was directed to retry read-only first and file the result (MSG-2026-0156).
+
+## 2026-12-24
+
+The V2 build-and-test campaign ran its first full day (245 commits this date): the Immediate Execution Directive cycle, the completion of the owner decision sheet, the V2 execution orders, and Codex lane filings CG-SQ-V2-20261224-01 through the Free22 range, each scored by Muse at the sealed-evidence tier before being relied on.
+
+### Immediate Execution Directive — six priorities executed and scored (MSG-2026-0046..0053)
+
+- 6.3.2 internal corrective review scored: 20 board rows PASS, row C.4 FAIL with context, ME-51 verified (MSG-2026-0047). The v2.1 desktop battery could not execute — blocked at artifact download — so the activation gate stayed unmet and untaken (MSG-2026-0048). Logs intake verified 60/60 and desktop triage D-01..D-11 populated (MSG-2026-0049); laptop icon surfaces all NOT TESTED (MSG-2026-0050); PR #42 confirmed as the fail-closed fix only (MSG-2026-0051); cycle close-out with six improvement findings (MSG-2026-0052).
+- The P3 escalation condition closed when Calvin recognized the archived Cobalt Strike trial package as his own download: the eight desktop detections stand FINAL as LEGITIMATE-BUT-UNUSUAL (dual-use), no remediation taken or directed (MSG-2026-0053).
+
+### Claim-truth audit (Dec 24, 2026)
+
+- 102 product claims graded claim-by-claim: 46 DELIVERS / 46 PARTIAL / 6 LABEL-ONLY / 4 ABSENT. The signature error-becomes-verdict defect (F-632-05) was confirmed as the §G-1 RED baseline; make-it-true designs §G-1..§G-16 and corrected claims C-1..C-8 were filed with the audit. The §G-1 seven-state signature-integrity spec was filed build-ready the same day, and the C-6 L1 runner defect was fixed and re-run 12/12 with the SQ-COM-16 probe at 0/512.
+
+### Owner decision sheet COMPLETED (Dec 24, 2026)
+
+- Every Master Plan §3.4 question was decided: Q1–Q12 and Q14–Q18, the five product-boundary conflicts (A-2 guided removal only; A-5 updates are data-only forever; A-6 Defender Offline scan guided only, never auto-restart; A-10 DNS repair stays Pro-gated; A-11 relay is Worker-only-token), the §C-4 ruling (SFC /verifyonly moves to Free), the Group 0 clerical batch (executed), continuous 24-hour comms coverage, and the §M-4 clock ruling — "(A) 30 full run-days; Pro turns off on the 31st distinct date" (MSG-2026-0073; V2-10 closed as contract reconciled). The one undecided item is Q13, deferred by design to be taken with the V2 build in hand, bundled with Gate D.
+
+### V2 execution orders (MSG-2026-0055, MSG-2026-0056, MSG-2026-0057)
+
+- The desktop lane was ordered to execute the V2 build (Parts A–D: 6.3.2 evidence debt, v2.1 battery, machine evidence, the V2 build per the Master Plan and the §G designs), then full-run testing on both machines and a profile-driven efficiency pass with a before/after delta report. The amendment at MSG-2026-0057 binds the whole campaign: no machine restarts at any point; reboot-requiring steps are deferred and reported, never performed (application quit/reopen expressly permitted). Supporting deliveries: the §G-1 spec and Master Plan to the lane (MSG-2026-0062), the fixture inputs including a purpose-made expired-certificate fixture for SIG-04 with its private key destroyed (MSG-2026-0065), the evidence-routing rule that every RESULT filing's package lands in the collaboration repo in the same round (MSG-2026-0066), and Calvin's laptop-remoting authorization — WinRM over HTTPS 5986, subnet-scoped, read-only verification first (MSG-2026-0067).
+
+### Filing stream CG-SQ-V2-20261224-01..-156 — Free04 → Free22 iteration, scored as it landed
+
+- The duplicate-result defect (V2-SQ06-1) was closed in full on the Free05 line: early, normal, and late cancellation each record exactly one limited result (MSG-2026-0070, MSG-2026-0072). Icon work iterated to separate-size integration verified 17/17 (Free08, MSG-2026-0086). A missed-Stop defect during CPU results was CONFIRMED on Free10 with its root cause located in the pinned source (MSG-2026-0088) and its fix verified in the following line (MSG-2026-0089). The Free09–Free20 sweep (MSG-2026-0091) verified 50 evidence packages at their filed pins and confirmed the retained failures on the record (process Stop 2/5, accessible status 35/42, module status 13/15, power render exceptions, Free18 navigation at 288 DPI) rather than passing over them.
+- The 6.3.2/G1 ZIP evidence packages were scored with SIG-04 native behaviour confirmed NOT EXECUTED (MSG-2026-0064) — it remains open, awaiting an approved pre-signed fixture. The ShareCopy regression was executed (MSG-2026-0054) and its native run verified at the executed tier (MSG-2026-0060).
+- Store and signing reviews: the Store licensing candidate review (MSG-2026-0042) holds PR #41 at must-not-merge (paid access static-only, revocation NOT TESTED, "6.3.4" designation FAIL), and the commercial signing/MSIX review (MSG-2026-0041) records the MakeAppx rehearsal NOT VERIFIED with the development trust root as the top production blocker. The diagnostics relay dedupe fix passed its live retest (ledger seq 52).
+
 ## 2026-12-23
 
 - `a5686fda` — Lane notice: CLAUDE-DECISIONS-A3-A4-APPLIED (A-3/PD-8 + A-4/PD-9 published, PR #5, head ce351e33)
